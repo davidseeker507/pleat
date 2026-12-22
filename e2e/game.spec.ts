@@ -42,6 +42,11 @@ test("solve today's puzzle, share, and keep stats", async ({ page, context, brow
   await expect(results.locator('[data-countdown]')).toHaveText(/^\d\d:\d\d:\d\d$/);
   await results.getByRole('button', { name: 'Share result' }).click();
   await expect(page.locator('#toast')).toContainText('Copied');
+  await expect(page.locator('#toast')).toBeVisible();
+  // must be painted above the modal results dialog, not hidden behind it
+  const box = (await page.locator('#toast').boundingBox())!;
+  const topId = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('#toast')?.id, [box.x + box.width / 2, box.y + box.height / 2]);
+  expect(topId).toBe('toast');
   const clip = await page.evaluate(() => navigator.clipboard.readText());
   expect(clip).toContain(`Pleat #${id}`);
 

@@ -48,7 +48,7 @@ async function addOverlays(page: Page) {
       background:rgba(255,255,255,.55);border:3px solid rgba(31,27,45,.85);box-shadow:0 6px 16px rgba(0,0,0,.3);
       pointer-events:none;opacity:0;transition:opacity .15s, transform .15s;transform:scale(.8)}
     #finger.down{opacity:1;transform:scale(1)}
-    #cap{position:fixed;z-index:9998;left:50%;top:14px;transform:translateX(-50%);width:calc(100% - 28px);
+    #cap{position:fixed;z-index:9998;inset:auto;margin:0;border:0;left:50%;top:14px;transform:translateX(-50%);width:calc(100% - 28px);
       padding:12px 16px;border-radius:16px;background:#1f1b2d;color:#fffaf1;text-align:center;
       font:700 21px/1.25 'Iowan Old Style',Palatino,Georgia,serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.6);
       transition:opacity .3s, transform .3s}
@@ -61,6 +61,7 @@ async function addOverlays(page: Page) {
     const c = document.createElement('div');
     c.id = 'cap';
     c.className = 'hide';
+    c.setAttribute('popover', 'manual');
     document.body.append(f, c);
     addEventListener('pointerdown', (e) => {
       f.style.left = e.clientX + 'px';
@@ -81,6 +82,10 @@ async function caption(page: Page, html: string | null) {
     if (h === null) return c.classList.add('hide');
     c.innerHTML = h;
     c.classList.remove('hide');
+    // re-open as a popover so the caption stays above the results dialog (top layer)
+    const pc = c as HTMLElement & { showPopover?: () => void; hidePopover?: () => void };
+    if (c.matches(':popover-open')) pc.hidePopover?.();
+    pc.showPopover?.();
   }, html);
 }
 

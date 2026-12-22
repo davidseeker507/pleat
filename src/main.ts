@@ -78,14 +78,19 @@ function toast(msg: string, action?: { label: string; run: () => void }) {
     b.className = 'link';
     b.textContent = action.label;
     b.onclick = () => {
+      clearTimeout(toastTimer);
       el.hidden = true;
       action.run();
     };
     el.append(b);
   }
+  // Everything outside an open modal dialog is hidden behind it and inert, so put the toast inside it.
+  const dialog = document.getElementById('dlg') as HTMLDialogElement;
+  (dialog.open ? dialog : document.body).append(el);
+  const hide = () => (el.hidden = true);
   el.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => (el.hidden = true), action ? 8000 : 2600);
+  toastTimer = window.setTimeout(hide, action ? 8000 : 2600);
 }
 
 function describeMove(m: Move, s: State): string {
