@@ -1,0 +1,23 @@
+{
+  "name": "pleat",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:tz": "TZ=America/New_York vitest run src/daily.test.ts && TZ=Asia/Kolkata vitest run src/daily.test.ts && TZ=Pacific/Kiritimati vitest run src/daily.test.ts",
+    "e2e": "playwright test",
+    "generate": "tsx scripts/generate.ts",
+    "assets": "tsx scripts/assets.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
+  }
+}
