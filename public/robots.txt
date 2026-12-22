@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://davidseeker507.github.io/pleat/sitemap.xml

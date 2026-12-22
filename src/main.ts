@@ -146,6 +146,7 @@ function afterChange(prefix = '') {
 
 function updateCounter() {
   $('folds').textContent = String(game.rec.folds);
+  $('folds-word').textContent = game.rec.folds === 1 ? 'fold' : 'folds';
   $('par').textContent = String(game.puzzle.par);
   $('folds').parentElement!.classList.toggle('over', game.rec.folds > game.puzzle.par);
 }

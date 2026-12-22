@@ -1,0 +1,15 @@
+{
+  "name": "Pleat: daily paper-folding puzzle",
+  "short_name": "Pleat",
+  "description": "Fold a two-sided sheet of coloured squares to match the pattern. A new puzzle every day.",
+  "start_url": "/pleat/",
+  "scope": "/pleat/",
+  "display": "standalone",
+  "background_color": "#f3eee4",
+  "theme_color": "#f3eee4",
+  "icons": [
+    { "src": "/pleat/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pleat/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/pleat/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
