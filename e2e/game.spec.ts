@@ -37,6 +37,7 @@ test("solve today's puzzle, share, and keep stats", async ({ page, context, brow
   const results = page.getByRole('dialog', { name: 'Perfect pleat!' });
   await expect(results).toBeVisible();
   await expect(results.locator('.share-preview')).toContainText(`Pleat #${id} ⭐⭐⭐`);
+  await expect(results.locator('.share-preview')).toContainText("Play today's puzzle: https://davidseeker507.github.io/pleat/?ref=share");
   await expect(results.locator('.share-preview')).not.toContainText(/[vh]\d[+-]/);
   await expect(results.locator('[data-countdown]')).toHaveText(/^\d\d:\d\d:\d\d$/);
   await results.getByRole('button', { name: 'Share result' }).click();
@@ -49,6 +50,8 @@ test("solve today's puzzle, share, and keep stats", async ({ page, context, brow
   await expect(page.getByRole('dialog', { name: 'Perfect pleat!' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(page.locator('#btn-results')).toBeVisible();
+  await expect(page.locator('.controls')).toBeHidden();
+  await expect(page.getByRole('button', { name: /Give up/ })).toBeHidden();
   await page.getByRole('button', { name: 'Statistics' }).click();
   const stats = page.getByRole('dialog', { name: 'Statistics' });
   await expect(stats.locator('dd').nth(0)).toHaveText('1');

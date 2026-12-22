@@ -29,10 +29,15 @@ Live: https://davidseeker507.github.io/pleat/ · Repo: github.com/davidseeker507
 - `npm run e2e`: Playwright against the preview build (it starts the server itself). `BASE_URL=https://davidseeker507.github.io/pleat/ npm run e2e` tests the live site.
 - `npm run generate -- 1460`: extend the puzzle list to 1460 days (existing days are kept)
 - `npm run assets`: regenerate the social image and icons
+- `npm run media`: record the launch clip, GIFs, screenshots and store images into `launch/media/` from the live site, and check the link-preview tags (needs ffmpeg)
+- `npm run build:itch`: build with relative paths and zip it to `launch/itch/pleat-itch.zip` for itch.io
 
 ## Deploy
 Push to `main`. The workflow runs the unit tests, builds, and publishes to Pages.
 Watch it with `gh run watch`. Pages source is set to "GitHub Actions" (already done via `gh api`).
+
+## Visitor stats
+GoatCounter (`pleat.goatcounter.com`, script tag in `index.html`). No cookies and no personal data are collected. Events: `solve-Nstar`, `give-up`, `share`, `tutorial-done`, `tutorial-skip-N` (archive games are prefixed `archive-`). Shared links carry `?ref=share`, which shows up as the referrer "share". e2e tests and media recordings block the script. See LAUNCH.md for the launch checklist.
 
 ## Rules
 - Never change existing lines of `puzzles.json`: players' saved games and shares refer to them by number.

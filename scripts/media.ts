@@ -14,7 +14,7 @@
  */
 import { chromium, devices, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { parseMoves, type Move } from '../src/engine/fold';
 import data from '../src/data/puzzles.json' with { type: 'json' };
 
@@ -114,14 +114,9 @@ function ffmpeg(args: string[]) {
 // ---------------------------------------------------------------- clip + gif
 async function recordClip() {
   const browser = await chromium.launch();
-  const ctx = await browser.newContext({
-    viewport: { width: 432, height: 768 },
-    deviceScaleFactor: 2.5,
-    isMobile: true,
-    hasTouch: false,
-    recordVideo: { dir: TMP, size: { width: 1080, height: 1920 } },
-  });
-  const t0 = Date.now();
+  // 432×768 CSS px at DPR 2.5 = 1080×1920 device px. Chrome's screencast captures device pixels,
+  // so the clip is sharp (Playwright's recordVideo would capture CSS px and upscale).
+  const ctx = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, isMobile: true });
   const page = await ctx.newPage();
   await prepare(page, { day: CLIP_PUZZLE });
   await page.emulateMedia({ colorScheme: 'light' });
@@ -129,8 +124,19 @@ async function recordClip() {
   await page.locator('#stage .front .cell').first().waitFor();
   await addOverlays(page);
   const sol = parseMoves(lines[CLIP_PUZZLE - 1].split('|')[5]);
-  await sleep(300);
-  const start = (Date.now() - t0) / 1000;
+  await sleep(400);
+
+  const cdp = await ctx.newCDPSession(page);
+  const frames: { file: string; t: number }[] = [];
+  cdp.on('Page.screencastFrame', (f) => {
+    const file = `${TMP}f${String(frames.length).padStart(5, '0')}.jpg`;
+    writeFileSync(file, Buffer.from(f.data, 'base64'));
+    frames.push({ file, t: f.metadata.timestamp ?? Date.now() / 1000 });
+    cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
+  });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: 1080, maxHeight: 1920 });
+  // nudge a repaint so the first frame arrives immediately
+  await page.evaluate(() => document.body.style.setProperty('--nudge', '1'));
 
   await caption(page, `Fold the paper to match the picture ↗<small>a new puzzle every day</small>`);
   await sleep(2200);
@@ -152,21 +158,24 @@ async function recordClip() {
   await page.locator('#btn-share').click();
   await caption(page, `Pleat · free · no login<small>davidseeker507.github.io/pleat</small>`);
   await sleep(2800);
-  const end = (Date.now() - t0) / 1000;
+  const end = Date.now() / 1000;
+  await cdp.send('Page.stopScreencast');
   await ctx.close();
   await browser.close();
 
-  const webm = readdirSync(TMP).find((f) => f.endsWith('.webm'))!;
-  const src = TMP + webm;
-  const dur = (end - start).toFixed(2);
-  ffmpeg(['-ss', start.toFixed(2), '-i', src, '-t', dur, '-r', '30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '20', '-preset', 'slow', '-movflags', '+faststart', '-an', OUT + 'pleat-clip.mp4']);
-  for (const [w, name] of [[360, 'pleat-solve.gif'], [240, 'pleat-solve-small.gif']] as const) {
-    const fps = w === 240 ? 10 : 12;
-    ffmpeg(['-ss', start.toFixed(2), '-t', dur, '-i', src, '-vf', `fps=${fps},scale=${w}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, '-loop', '0', OUT + name]);
+  // frames arrive only when something changes: give each its real on-screen duration
+  const list = frames
+    .map((f, i) => `file '${f.file}'\nduration ${Math.max(0.001, (frames[i + 1]?.t ?? end) - f.t).toFixed(4)}`)
+    .join('\n');
+  writeFileSync(TMP + 'frames.txt', `${list}\nfile '${frames[frames.length - 1].file}'\n`);
+  const input = ['-f', 'concat', '-safe', '0', '-i', TMP + 'frames.txt'];
+  ffmpeg([...input, '-vf', 'fps=30,scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'slow', '-movflags', '+faststart', '-an', OUT + 'pleat-clip.mp4']);
+  for (const [w, name, fps] of [[360, 'pleat-solve.gif', 12], [240, 'pleat-solve-small.gif', 10]] as const) {
+    ffmpeg([...input, '-vf', `fps=${fps},scale=${w}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle`, '-loop', '0', OUT + name]);
   }
   for (const f of ['pleat-clip.mp4', 'pleat-solve.gif', 'pleat-solve-small.gif'])
     console.log(`wrote ${f} (${(statSync(OUT + f).size / 1e6).toFixed(2)} MB)`);
-  console.log(`clip length ${dur}s`);
+  console.log(`clip: ${frames.length} frames, ${(end - frames[0].t).toFixed(1)}s`);
 }
 
 // ---------------------------------------------------------------- screenshots

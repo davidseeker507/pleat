@@ -978,3 +978,7 @@ dialog::backdrop {
 .foot a {
   color: inherit;
 }
+.controls[hidden],
+[hidden] {
+  display: none !important;
+}
