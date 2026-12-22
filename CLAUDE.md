@@ -22,10 +22,10 @@ Live: https://davidseeker507.github.io/pleat/ · Repo: github.com/davidseeker507
 
 ## Commands
 - `npm install`, then `npx playwright install chromium` (only needed once, for e2e and assets)
-- `npm run dev`: local dev server at http://localhost:5173/pleat/
+- `npm run dev`: local dev server at http://localhost:5190/pleat/
 - `npm test`: unit tests, including proof that every puzzle is solvable at exactly par (about 70s)
 - `npm run test:tz`: calendar tests under several time zones
-- `npm run build`: type-check plus production build to `dist/`. `npm run preview` serves it at http://localhost:4173/pleat/
+- `npm run build`: type-check plus production build to `dist/`. `npm run preview` serves it at http://localhost:4190/pleat/
 - `npm run e2e`: Playwright against the preview build (it starts the server itself). `BASE_URL=https://davidseeker507.github.io/pleat/ npm run e2e` tests the live site.
 - `npm run generate -- 1460`: extend the puzzle list to 1460 days (existing days are kept)
 - `npm run assets`: regenerate the social image and icons

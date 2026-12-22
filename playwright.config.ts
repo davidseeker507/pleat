@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: 'list',
   use: {
-    baseURL: live ?? 'http://localhost:4173/pleat/',
+    baseURL: live ?? 'http://localhost:4190/pleat/',
     trace: 'retain-on-failure',
   },
   projects: [
@@ -17,5 +17,5 @@ export default defineConfig({
   ],
   webServer: live
     ? undefined
-    : { command: 'npm run build && npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173/pleat/', reuseExistingServer: true, timeout: 120_000 },
+    : { command: 'npm run build && npx vite preview', url: 'http://localhost:4190/pleat/', reuseExistingServer: true, timeout: 120_000 },
 });
