@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 import { TUTORIAL } from '../src/tutorial';
 import { solve } from '../src/engine/solver';
 import { currentId, dragFold, folds, keyFold, skipTutorial, solutionFor } from './helpers';

@@ -43,6 +43,19 @@ const finished = () => game.rec.solved || game.rec.gaveUp;
 
 // ---------- small helpers ----------
 
+/** Count an anonymous event in GoatCounter (no cookies, no personal data). No-op if the script is blocked. */
+function track(event: string) {
+  try {
+    (window as unknown as { goatcounter?: { count?: (o: object) => void } }).goatcounter?.count?.({
+      path: event,
+      title: event,
+      event: true,
+    });
+  } catch {
+    /* stats are optional */
+  }
+}
+
 function say(msg: string, good = false, srOnly = '') {
   const el = $('status');
   el.textContent = msg;
@@ -199,6 +212,7 @@ function finish(solved: boolean) {
   game.rec.onDay = !game.archive;
   persist();
   updateControls();
+  track(`${game.archive ? 'archive-' : ''}${solved ? `solve-${starsFor(game.rec, game.puzzle.par)}star` : 'give-up'}`);
   if (solved) {
     board.celebrate();
     $('target').firstElementChild?.classList.add('done');
@@ -420,6 +434,7 @@ function openResults() {
 }
 
 async function shareResult(text: string) {
+  track('share');
   const coarse = matchMedia('(pointer: coarse)').matches;
   if (navigator.share && coarse) {
     try {
@@ -521,6 +536,7 @@ function openTutorial() {
         <p class="tut-text">That's it! Each day brings one new sheet, the same for everyone. Match it in par for ⭐⭐⭐, then share your result.</p>
         <div class="center"><button class="primary" id="tut-go">Fold today's sheet</button></div>`;
       wrap.querySelector<HTMLButtonElement>('#tut-go')!.onclick = () => dlg.close();
+      track('tutorial-done');
       wrap.querySelector<HTMLButtonElement>('#tut-go')!.focus();
       finishTutorial();
       return;
@@ -604,6 +620,7 @@ function openTutorial() {
       };
     wrap.querySelector<HTMLButtonElement>('#tut-hint')!.onclick = showMe;
     wrap.querySelector<HTMLButtonElement>('#tut-skip')!.onclick = () => {
+      track(`tutorial-skip-${step + 1}`);
       finishTutorial();
       dlg.close();
     };

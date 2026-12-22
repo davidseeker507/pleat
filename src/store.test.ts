@@ -89,9 +89,11 @@ describe('share text', () => {
   it('is spoiler-free and shows folds against par', () => {
     const t = shareText(42, 4, win(6, { hints: 1 }), { archive: false, streak: 5 });
     expect(t).toBe(
-      'Pleat #42 ⭐☆☆\n🟩🟩🟩🟩🟨🟨💡\n6 folds · par 4\n🔥 5-day streak\nhttps://davidseeker507.github.io/pleat/',
+      'Pleat #42 ⭐☆☆\n🟩🟩🟩🟩🟨🟨💡\n6 folds · par 4\n🔥 5-day streak\nPlay today\'s puzzle: https://davidseeker507.github.io/pleat/?ref=share',
     );
     expect(t).not.toMatch(/[vh]\d[+-]/);
+    // short enough for an X post (emoji count double there)
+    expect([...t].length + (t.match(/\p{Extended_Pictographic}/gu)?.length ?? 0)).toBeLessThan(280);
   });
 
   it('marks archive games and give-ups', () => {

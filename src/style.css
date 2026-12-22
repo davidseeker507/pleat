@@ -969,3 +969,12 @@ dialog::backdrop {
   outline: 2px dashed var(--ink-soft);
   outline-offset: 5px;
 }
+.foot .about {
+  margin-top: 10px;
+  max-width: 440px;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+.foot a {
+  color: inherit;
+}

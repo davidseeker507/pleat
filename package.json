@@ -11,7 +11,9 @@
     "test:tz": "TZ=America/New_York vitest run src/daily.test.ts && TZ=Asia/Kolkata vitest run src/daily.test.ts && TZ=Pacific/Kiritimati vitest run src/daily.test.ts",
     "e2e": "playwright test",
     "generate": "tsx scripts/generate.ts",
-    "assets": "tsx scripts/assets.ts"
+    "assets": "tsx scripts/assets.ts",
+    "build:itch": "tsc --noEmit && vite build --base ./ --outDir dist-itch --emptyOutDir && rm -f launch/itch/pleat-itch.zip && mkdir -p launch/itch && cd dist-itch && zip -qr ../launch/itch/pleat-itch.zip . && cd .. && echo 'wrote launch/itch/pleat-itch.zip'",
+    "media": "tsx scripts/media.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

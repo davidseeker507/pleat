@@ -12,10 +12,10 @@
     <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#16141d" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="/pleat/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/pleat/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/pleat/apple-touch-icon.png" />
-    <link rel="manifest" href="/pleat/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Pleat" />
@@ -23,6 +23,7 @@
     <meta property="og:description" content="A new two-minute folding puzzle every day. Can you match the pattern in par?" />
     <meta property="og:url" content="https://davidseeker507.github.io/pleat/" />
     <meta property="og:image" content="https://davidseeker507.github.io/pleat/og.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Pleat logo: a square of coloured paper with one corner folded over" />
@@ -30,6 +31,7 @@
     <meta name="twitter:title" content="Pleat: fold today's paper" />
     <meta name="twitter:description" content="A new two-minute folding puzzle every day. Can you match the pattern in par?" />
     <meta name="twitter:image" content="https://davidseeker507.github.io/pleat/og.png" />
+    <meta name="twitter:image:alt" content="Pleat logo next to a grid of coloured paper squares with one column folded over" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -53,6 +55,8 @@
       } catch (e) {}
     </script>
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- Privacy-friendly visitor stats: no cookies, no personal data. See LAUNCH.md. -->
+    <script data-goatcounter="https://pleat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
@@ -127,6 +131,12 @@
 
     <footer class="foot">
       <p>A new sheet every midnight, your local time. No ads, no accounts. Progress stays in this browser.</p>
+      <p class="about">
+        <b>Pleat</b> is a free daily puzzle game about folding paper. Every square on the sheet has a different colour on
+        its back, so each fold flips colours over. Fold the sheet into a 2×2 that matches the target picture, in as few folds
+        as you can, then share your score. Mondays are easy; Sundays are a big 5×5 sheet.
+        <a href="https://github.com/davidseeker507/pleat">Source on GitHub</a>.
+      </p>
     </footer>
 
     <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
